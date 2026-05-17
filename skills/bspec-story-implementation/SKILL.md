@@ -207,7 +207,7 @@ How to use them:
 ## Needs-Tech-Design Rules
 
 - do not write a substitute architecture plan in the issue
-- point the work to `/bspec:arch`
+- point the work to `/bspec-technical-design`
 - apply or preserve the needs-tech-design workflow state
 - reference the stale or missing section of `architecture_document` when possible
 - stop after the handoff

@@ -106,8 +106,8 @@ Default workflow:
 
 - `architecture_document` is optional for issue generation.
 - If `architecture_document` exists and is clearly `Approved`, treat it as binding technical context for issue generation, implementation, and review.
-- If `architecture_document` is missing, `Draft`, or `In Review`, `/bspec:sync` may still proceed from `prd_document` alone.
-- Use `/bspec:arch` when technical risk, ambiguity, or drift justifies architecture work.
+- If `architecture_document` is missing, `Draft`, or `In Review`, `/bspec-sync` may still proceed from `prd_document` alone.
+- Use `/bspec-technical-design` when technical risk, ambiguity, or drift justifies architecture work.
 
 ## GitHub Issue Labels
 
@@ -137,10 +137,10 @@ Exactly one of:
 
 ## Default Status Transitions
 
-- `/bspec:sync` creates new stories as `status/ready`
-- `/bspec:implement` moves `status/ready` or `status/needs-fixes` to `status/in-progress`
+- `/bspec-sync` creates new stories as `status/ready`
+- `/bspec-implement` moves `status/ready` or `status/needs-fixes` to `status/in-progress`
 - if technical architecture is missing or materially stale, move to `status/needs-tech-design`
-- `/bspec:arch` updates `architecture_document` and can move blocked issues back to `status/ready`
+- `/bspec-technical-design` updates `architecture_document` and can move blocked issues back to `status/ready`
 - once implementation is validated and review-ready, move to `status/in-review`
 - review feedback that blocks completion moves to `status/needs-fixes`
 - blocked execution moves to `status/blocked`
@@ -154,8 +154,8 @@ Exactly one of:
 
 ## Review Semantics
 
-- `/bspec:review` is read-only for repo files and code.
-- `/bspec:review` may still update GitHub comments and workflow labels.
+- `/bspec-review` is read-only for repo files and code.
+- `/bspec-review` may still update GitHub comments and workflow labels.
 - An `approved` or `approved-with-follow-ups` review means the PR is ready to merge.
 - The issue remains `status/in-review` until the PR is merged or the issue is otherwise closed.
 

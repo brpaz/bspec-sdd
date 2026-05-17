@@ -28,7 +28,7 @@ Workflow:
 6. Stop once the relevant project or feature scope is good enough for downstream work under the loaded skills.
 
 When you finish, report:
-- whether the updated scope is ready for `/bspec:sync`
+- whether the updated scope is ready for `/bspec-sync`
 - whether the work was project-level or feature-level
 - remaining open questions, if any
 - the PRD path or paths updated

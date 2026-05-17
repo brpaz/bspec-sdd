@@ -24,7 +24,7 @@ Workflow:
 4. Use the loaded skill to assess correctness, scope alignment, architecture alignment, validation quality, CI or check status, regressions, and maintainability.
 5. Return a review outcome of `approved`, `approved-with-follow-ups`, or `needs-fixes`.
 6. Produce concrete findings with severity and explicit fix guidance.
-7. If fixes are needed, move the issue to `status/needs-fixes` and point the work back to `/bspec:implement` with a clear feedback loop.
+7. If fixes are needed, move the issue to `status/needs-fixes` and point the work back to `/bspec-implement` with a clear feedback loop.
 8. If the story is acceptable, keep or move the issue to `status/in-review`, update GitHub with the review summary, and treat the story as ready to merge, then stop.
 
 When you finish, report:

@@ -28,7 +28,7 @@ Command rules:
 Workflow:
 1. Read the GitHub issue, the linked PRD file or section from `prd_document`, `architecture_document`, relevant ADRs, and the latest structured review feedback if it exists.
 2. Classify the work as `direct-implement`, `needs-tech-design`, or `blocked` using the loaded skill.
-3. If the classification is `needs-tech-design`, move or keep the issue at `status/needs-tech-design`, point the work back to `/bspec:arch`, and stop.
+3. If the classification is `needs-tech-design`, move or keep the issue at `status/needs-tech-design`, point the work back to `/bspec-technical-design`, and stop.
 4. If the classification is `direct-implement`, check that the repo is clean before starting development. If it is not clean, stop and ask the user how to proceed.
 5. Fetch `main` from the remote and create a fresh branch from it for the story before changing code.
 6. Restate the story slice, relevant architecture constraints, and any outstanding review feedback before coding.

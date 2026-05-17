@@ -9,11 +9,11 @@ BSpec-SDD (Bruno Spec Driven Development) is an opinionated set of AI agent comm
 
 The following commands are provided as entrypoints to the workflow. Each command is backed by one or more skills that implement the underlying logic and policy.
 
-- `/spec-project` to shape product requirements in a logical PRD document
-- `/design-architecture` to create or refine a durable technical architecture document and ADRs when needed
-- `/prd-to-issues` to split the PRD into executable GitHub stories with architecture linkbacks
-- `/implement-story` to plan, implement, validate, and report on one story at a time using the issue and PR as the main artifacts
-- `/review-story` to review the implementation of one story against the issue, PRD, architecture, and ADRs with explicit findings and next steps.
+- `/bspec-spec` to shape product requirements in a logical PRD document
+- `/bspec-technical-design` to create or refine a durable technical architecture document and ADRs when needed
+- `/bspec-sync` to split the PRD into executable GitHub stories with architecture linkbacks
+- `/bspec-implement` to plan, implement, validate, and report on one story at a time using the issue and PR as the main artifacts
+- `/bspec-review` to review the implementation of one story against the issue, PRD, architecture, and ADRs with explicit findings and next steps.
 
 The following skills are included to support the workflow commands:
 - `bspec-workflow` for shared workflow logic and policy
@@ -48,6 +48,14 @@ bash install.sh agents     # ~/.agents/commands and skills
 bash install.sh all        # all three destinations
 ```
 
+### Install the Adr Writer Skill
+
+The `adr-writer`skill is managed in my own [agent-skills](https://github.com/brpaz/agent-skills) repo and is not included in the default installation. You can install it with the [skills](https://github.com/vercel-labs/skills).
+
+```bash
+npx skills install brpaz/agent-skills/adr-writer -g
+```
+
 ## Workflow Overview
 
 The workflow is intentionally split into a small number of truth layers:
@@ -62,12 +70,12 @@ The workflow is intentionally split into a small number of truth layers:
 
 ```mermaid
 flowchart TD
-    A[Rough idea] --> B[/spec-project\nshape product in logical prd_document/]
-    B --> C[/prd-to-issues\ncreate or update GitHub story issues/]
-    B --> X[/design-architecture\noptional for risky or cross-cutting work/]
+    A[Rough idea] --> B[/bspec-spec\nshape product in logical prd_document/]
+    B --> C[/bspec-sync\ncreate or update GitHub story issues/]
+    B --> X[/bspec-technical-design\noptional for risky or cross-cutting work/]
     X --> C
-    C --> E[/implement-story\nimplement one story and open/update PR/]
-    E --> F[/review-story\nreview PR or diff and write feedback/]
+    C --> E[/bspec-implement\nimplement one story and open/update PR/]
+    E --> F[/bspec-review\nreview PR or diff and write feedback/]
     F -->|approved| G[Merge or close story]
     F -->|needs fixes| E
     E -->|architecture drift| X
@@ -118,15 +126,15 @@ If a repo contains `docs/spec-workflow.yml`, the workflow reads it to override a
 
 | Stage | Command | Primary skill(s) | Main output |
 | --- | --- | --- | --- |
-| Product discovery | `/spec-project` | `bspec-workflow`, `bspec-prd-discovery` | updated PRD index or feature file |
-| Technical architecture | `/design-architecture` | `bspec-workflow`, `bspec-technical-architecture`, optionally `adr-writer` | updated `docs/ARCHITECTURE.md` and ADRs when needed |
-| Story sync | `/prd-to-issues` | `bspec-workflow`, `bspec-story-sync` | GitHub issues and PRD linkbacks |
-| Implementation | `/implement-story` | `bspec-workflow`, `bspec-story-implementation` | code changes, PR updates, implementation summary |
-| Review | `/review-story` | `bspec-workflow`, `bspec-story-review` | review findings, status update, review summary |
+| Product discovery | `/bspec-spec` | `bspec-workflow`, `bspec-prd-discovery` | updated PRD index or feature file |
+| Technical architecture | `/bspec-technical-design` | `bspec-workflow`, `bspec-technical-architecture`, optionally `adr-writer` | updated `docs/ARCHITECTURE.md` and ADRs when needed |
+| Story sync | `/bspec-sync` | `bspec-workflow`, `bspec-story-sync` | GitHub issues and PRD linkbacks |
+| Implementation | `/bspec-implement` | `bspec-workflow`, `bspec-story-implementation` | code changes, PR updates, implementation summary |
+| Review | `/bspec-review` | `bspec-workflow`, `bspec-story-review` | review findings, status update, review summary |
 
 ## Stage-By-Stage
 
-### 1. `/spec-project`
+### 1. `/bspec-spec`
 
 Purpose:
 
@@ -138,7 +146,7 @@ It should stop when the targeted project or feature scope is clear enough for do
 
 In multi-file mode, project-wide content stays in `docs/PRD.md` and feature-level content can live in `docs/prd/*.md`.
 
-### 2. `/design-architecture`
+### 2. `/bspec-technical-design`
 
 Purpose:
 
@@ -148,7 +156,7 @@ Purpose:
 
 Use this only when technical risk, ambiguity, or architecture drift justifies it. This stage should stay cross-cutting. It should not become a task breakdown document.
 
-### 3. `/prd-to-issues`
+### 3. `/bspec-sync`
 
 Purpose:
 
@@ -158,7 +166,7 @@ Purpose:
 
 This is the handoff from planning artifacts into executable work.
 
-### 4. `/implement-story`
+### 4. `/bspec-implement`
 
 Purpose:
 
@@ -211,7 +219,7 @@ Typical CI check flow:
 - use `gh run view <run-id> --log` when full workflow logs are needed
 - do not move the story to `status/in-review` until local validation is complete and CI state is known
 
-### 5. `/review-story`
+### 5. `/bspec-review`
 
 Purpose:
 
@@ -297,18 +305,18 @@ This keeps the workflow simple while avoiding one giant PRD file.
 - `docs/ARCHITECTURE.md` is optional for issue creation, but binding when it exists and is clearly `Approved`.
 - the canonical `implementation_plan` lives in the GitHub issue comment only.
 - the PR body explains what was delivered, how it was validated, the current CI or check state, and any follow-ups.
-- `/review-story` is repo-read-only, but it may update GitHub review summaries and workflow labels.
+- `/bspec-review` is repo-read-only, but it may update GitHub review summaries and workflow labels.
 - an approved review means the PR is ready to merge; the issue stays `status/in-review` until merge or close.
 
 ## Recommended Simple Workflow
 
 If the goal is to keep this personal workflow lean, the simplest durable model is:
 
-1. Use `/spec-project` to shape the product directly in the logical `prd_document`.
-2. Use `/design-architecture` only when technical risk, ambiguity, or drift justifies it.
-3. Use `/prd-to-issues` to create executable stories in GitHub.
-4. Let `/implement-story` own planning in the issue, implementation in code, and delivery reporting in the PR.
-5. Let `/review-story` stay focused on actionable review feedback, validation quality, and CI-aware merge readiness.
+1. Use `/bspec-spec` to shape the product directly in the logical `prd_document`.
+2. Use `/bspec-technical-design` only when technical risk, ambiguity, or drift justifies it.
+3. Use `/bspec-sync` to create executable stories in GitHub.
+4. Let `/bspec-implement` own planning in the issue, implementation in code, and delivery reporting in the PR.
+5. Let `/bspec-review` stay focused on actionable review feedback, validation quality, and CI-aware merge readiness.
 
 That keeps the workflow centered on a few durable artifacts and one active story at a time.
 
@@ -322,7 +330,7 @@ That keeps the workflow centered on a few durable artifacts and one active story
 ## Practical Happy Path
 
 ```text
-/spec-project -> /prd-to-issues -> /implement-story -> /review-story
+/bspec-spec -> /bspec-sync -> /bspec-implement -> /bspec-review
 ```
 
 Use this when the feature is straightforward and does not need separate architecture work.
@@ -330,7 +338,7 @@ Use this when the feature is straightforward and does not need separate architec
 ## Practical Exception Path
 
 ```text
-/spec-project -> /design-architecture -> /prd-to-issues -> /implement-story -> /review-story
+/bspec-spec -> /bspec-technical-design -> /bspec-sync -> /bspec-implement -> /bspec-review
 ```
 
 Use this when the work involves meaningful technical risk, shared abstractions, contracts, storage, auth, or integration decisions.
@@ -345,7 +353,7 @@ Here is a concrete example of how this workflow would look for a simple personal
 I want a personal bookmarking tool where I can save links, add tags, and quickly search my saved bookmarks later.
 ```
 
-### 1. `/spec-project`
+### 1. `/bspec-spec`
 
 This stage would turn the rough idea directly into the PRD index at `docs/PRD.md` with content like:
 
@@ -355,7 +363,7 @@ This stage would turn the rough idea directly into the PRD index at `docs/PRD.md
 - constraints: personal use first, simple UI, no collaboration in v1
 - candidate features: save bookmark, list bookmarks, tag bookmarks, search bookmarks
 
-### 2. `/spec-project Save bookmark`
+### 2. `/bspec-spec Save bookmark`
 
 If the PRD is still small, one refined feature in `docs/PRD.md` might become:
 
@@ -382,7 +390,7 @@ I can save a URL with a title and optional tags so that I can find it later.
 - Automatic content summarization
 ```
 
-### 3. `/design-architecture`
+### 3. `/bspec-technical-design`
 
 For this bookmarking tool, architecture may be skipped at first or kept simple if the work stays straightforward:
 
@@ -392,7 +400,7 @@ For this bookmarking tool, architecture may be skipped at first or kept simple i
 - simple search over title, URL, and tags
 - no background workers or external integrations in v1
 
-### 4. `/prd-to-issues`
+### 4. `/bspec-sync`
 
 The PRD could be decomposed into issues like:
 
@@ -409,7 +417,7 @@ Each issue would carry:
 - a `PRD Trace`
 - an `Architecture Trace`
 
-### 5. `/implement-story 123`
+### 5. `/bspec-implement 123`
 
 For `[US-001] User can save a bookmark`, the implementation plan in the issue comment might say:
 
@@ -433,7 +441,7 @@ Add a bookmark creation form and persist bookmarks.
 - import from browser
 ```
 
-### 6. `/review-story 123`
+### 6. `/bspec-review 123`
 
 Review would check:
 
