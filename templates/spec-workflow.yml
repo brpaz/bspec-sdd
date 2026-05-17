@@ -1,0 +1,42 @@
+version: 1
+
+artifacts:
+  prd_document:
+    index: docs/PRD.md
+    sections_directory: docs/prd
+  architecture_document: docs/ARCHITECTURE.md
+  adr_directory: docs/decisions
+  adr_file_template: docs/decisions/{n:04d}-{slug}.md
+
+issues:
+  managed_label: bspec
+  story_label: story
+  status_labels:
+    ready: status/ready
+    in_progress: status/in-progress
+    in_review: status/in-review
+    needs_fixes: status/needs-fixes
+    blocked: status/blocked
+    needs_tech_design: status/needs-tech-design
+  optional_labels:
+    area_prefix: area/
+    priorities:
+      - priority:p0
+      - priority:p1
+      - priority:p2
+
+stories:
+  id_prefix: US
+  id_width: 3
+  title_template: "[{story_id}] {title}"
+
+prd:
+  issue_link_section: GitHub Issues
+
+implementation:
+  plan_location: issue-comment
+
+comments:
+  implementation_marker: "<!-- bspec:implementation -->"
+  review_marker: "<!-- bspec:review -->"
+  design_drift_marker: "<!-- bspec:design-drift -->"
